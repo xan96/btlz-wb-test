@@ -19,6 +19,15 @@ const envSchema = z.object({
             .regex(/^[0-9]+$/)
             .transform((value) => parseInt(value)),
     ]),
+    // WB API (optional - mock data will be used if not provided)
+    WB_API_TOKEN: z.string().default("your_wb_api_token_here"),
+    // Google Sheets
+    GOOGLE_SERVICE_ACCOUNT_EMAIL: z.string(),
+    GOOGLE_PRIVATE_KEY: z.string(),
+    GOOGLE_SPREADSHEET_IDS: z.string().default(""),
+    // Scheduler cron expressions
+    TARIFFS_CRON: z.string().default("0 * * * *"), // Every hour
+    SHEETS_SYNC_CRON: z.string().default("*/5 * * * *"), // Every 5 minutes
 });
 
 const env = envSchema.parse({
@@ -29,6 +38,14 @@ const env = envSchema.parse({
     POSTGRES_PASSWORD: process.env.POSTGRES_PASSWORD,
     NODE_ENV: process.env.NODE_ENV,
     APP_PORT: process.env.APP_PORT,
+    // WB API
+    WB_API_TOKEN: process.env.WB_API_TOKEN,
+    // Google Sheets
+    GOOGLE_SERVICE_ACCOUNT_EMAIL: process.env.GOOGLE_SERVICE_ACCOUNT_EMAIL,
+    GOOGLE_PRIVATE_KEY: process.env.GOOGLE_PRIVATE_KEY,
+    // Scheduler
+    TARIFFS_CRON: process.env.TARIFFS_CRON,
+    SHEETS_SYNC_CRON: process.env.SHEETS_SYNC_CRON,
 });
 
 export default env;
